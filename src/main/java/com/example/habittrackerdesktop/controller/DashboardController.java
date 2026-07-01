@@ -5,8 +5,11 @@ import com.example.habittrackerdesktop.service.HabitService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
@@ -17,9 +20,21 @@ public class DashboardController {
     @FXML
     private VBox habitsContainer;
 
-    private final List<Habit> habits = new ArrayList<>();
+    @FXML
+    private Label progressLabel;
+
+    @FXML
+    private Label completedLabel;
+
+    @FXML
+    private Label streakLabel;
+
+    @FXML
+    private ProgressBar progressBar;
 
     private final HabitService habitService = new HabitService();
+
+    private final List<Habit> habits = new ArrayList<>();
 
     @FXML
     public void initialize() {
@@ -32,19 +47,19 @@ public class DashboardController {
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/fxml/add-habit-dialog.fxml")
-            );
+                    getClass().getResource("/fxml/add-habit-dialog.fxml"));
 
             Scene scene = new Scene(loader.load());
 
             Stage stage = new Stage();
 
             AddHabitController controller = loader.getController();
+
             controller.setStage(stage);
 
             stage.setTitle("Add Habit");
-            stage.setScene(scene);
             stage.setResizable(false);
+            stage.setScene(scene);
 
             stage.showAndWait();
 
@@ -53,6 +68,7 @@ public class DashboardController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+
     }
 
     private void refreshHabits() {
@@ -61,6 +77,43 @@ public class DashboardController {
         habits.addAll(habitService.getAllHabits());
 
         loadHabits();
+        updateStatistics();
+
+    }
+
+    private void updateStatistics() {
+
+        int total = habits.size();
+        int completed = 0;
+
+        for (Habit habit : habits) {
+
+            if (habit.isCompleted()) {
+                completed++;
+            }
+
+        }
+
+        completedLabel.setText(completed + " / " + total + " Completed");
+
+        if (total == 0) {
+
+            progressLabel.setText("0%");
+            progressBar.setProgress(0);
+
+        } else {
+
+            double progress = (double) completed / total;
+
+            progressBar.setProgress(progress);
+
+            progressLabel.setText((int) (progress * 100) + "%");
+
+        }
+
+        // Temporary streak
+        streakLabel.setText("🔥 " + completed + " Day Streak");
+
     }
 
     private void loadHabits() {
@@ -69,22 +122,69 @@ public class DashboardController {
 
         for (Habit habit : habits) {
 
+            VBox card = new VBox();
+            card.setSpacing(10);
+            card.getStyleClass().add("habit-card");
+
+            HBox topRow = new HBox(10);
+
             CheckBox checkBox = new CheckBox(habit.getName());
+            checkBox.getStyleClass().add("habit-checkbox");
+
+            Region spacer = new Region();
+            HBox.setHgrow(spacer, Priority.ALWAYS);
+
+            Button editButton = new Button("✏");
+            Button deleteButton = new Button("🗑");
+
+            editButton.getStyleClass().add("icon-button");
+            deleteButton.getStyleClass().add("delete-button");
+
+            topRow.getChildren().addAll(
+                    checkBox,
+                    spacer,
+                    editButton,
+                    deleteButton
+            );
+
+            Label subtitle = new Label("Daily Habit");
+            subtitle.getStyleClass().add("habit-subtitle");
 
             checkBox.setSelected(habit.isCompleted());
 
-            checkBox.setStyle(
-                    "-fx-font-size:14;" +
-                            "-fx-padding:6;"
-            );
+            checkBox.setOnAction(e -> {
 
-            checkBox.setOnAction(event -> {
                 habit.setCompleted(checkBox.isSelected());
 
-                // We'll save completion state to SQLite later.
+                habitService.toggleHabit(habit);
+
+                updateStatistics();
+
             });
 
-            habitsContainer.getChildren().add(checkBox);
+            deleteButton.setOnAction(e -> {
+
+                habitService.deleteHabit(habit.getId());
+
+                refreshHabits();
+
+            });
+
+            editButton.setOnAction(e -> {
+
+                System.out.println("Edit Habit: " + habit.getName());
+
+            });
+
+            card.getChildren().addAll(
+                    topRow,
+                    subtitle
+            );
+
+            habitsContainer.getChildren().add(card);
+
         }
+
     }
+
 }

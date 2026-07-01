@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.habittrackerdesktop.controller.GoalsController"
+      spacing="20"
+      styleClass="content">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <Label text="Goals"
+           styleClass="title"/>
+
+    <!-- Daily -->
+
+    <VBox spacing="12"
+          styleClass="card">
+
+        <Label text="Daily Goal"
+               styleClass="section-title"/>
+
+        <ProgressBar fx:id="dailyProgress"
+                     progress="0"/>
+
+        <Label fx:id="dailyLabel"
+               text="0 / 5"/>
+
+    </VBox>
+
+    <!-- Weekly -->
+
+    <VBox spacing="12"
+          styleClass="card">
+
+        <Label text="Weekly Goal"
+               styleClass="section-title"/>
+
+        <ProgressBar fx:id="weeklyProgress"
+                     progress="0"/>
+
+        <Label fx:id="weeklyLabel"
+               text="0 / 30"/>
+
+    </VBox>
+
+    <!-- Monthly -->
+
+    <VBox spacing="12"
+          styleClass="card">
+
+        <Label text="Monthly Goal"
+               styleClass="section-title"/>
+
+        <ProgressBar fx:id="monthlyProgress"
+                     progress="0"/>
+
+        <Label fx:id="monthlyLabel"
+               text="0 / 120"/>
+
+    </VBox>
+
+</VBox>

@@ -8,27 +8,20 @@ import javafx.stage.Stage;
 
 public class HabitTrackerApplication extends Application {
 
-
     @Override
     public void start(Stage stage) throws Exception {
+
         Database.initialize();
 
         FXMLLoader loader =
-                new FXMLLoader(getClass().getResource("/fxml/dashboard.fxml"));
+                new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
 
-        Scene scene = new Scene(loader.load());
-
-        scene.getStylesheets().add(
-                getClass().getResource("/css/style.css").toExternalForm()
-        );
+        Scene scene = new Scene(loader.load(), 1400, 850);
 
         stage.setTitle("Habit Tracker");
 
-        stage.setWidth(1400);
-        stage.setHeight(850);
-
         stage.setMinWidth(1200);
-        stage.setMinHeight(700);
+        stage.setMinHeight(800);
 
         stage.setScene(scene);
         stage.show();

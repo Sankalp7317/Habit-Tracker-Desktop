@@ -1,104 +1,158 @@
 .root{
-    -fx-background-color:#F6F8FB;
+    -fx-background-color:#F4F7FB;
     -fx-font-family:"Segoe UI";
 }
 
+/* ===========================
+   Sidebar
+=========================== */
+
 .sidebar{
-
     -fx-background-color:#1E293B;
-
 }
 
 .logo{
-
-    -fx-text-fill:white;
-    -fx-font-size:24;
+    -fx-font-size:24px;
     -fx-font-weight:bold;
-
+    -fx-text-fill:white;
 }
 
 .menu-button{
-
     -fx-background-color:transparent;
     -fx-text-fill:white;
-    -fx-font-size:15;
+    -fx-font-size:15px;
     -fx-alignment:CENTER_LEFT;
     -fx-pref-width:180;
+    -fx-padding:12 15;
+    -fx-background-radius:10;
     -fx-cursor:hand;
-
 }
 
 .menu-button:hover{
-
     -fx-background-color:#334155;
-
 }
+
+/* ===========================
+   Top Bar
+=========================== */
 
 .topbar{
 
     -fx-background-color:white;
-    -fx-pref-height:70;
 
     -fx-border-color:#E5E7EB;
+
     -fx-border-width:0 0 1 0;
 
 }
 
 .title{
 
-    -fx-font-size:24;
+    -fx-font-size:28px;
+
     -fx-font-weight:bold;
 
 }
 
-.content{
+.subtitle{
 
-    -fx-background-color:#F6F8FB;
-
-}
-
-.card{
-
-    -fx-background-color:white;
-
-    -fx-background-radius:12;
-
-    -fx-padding:20;
-
-    -fx-border-color:#E5E7EB;
-
-    -fx-border-radius:12;
-
-}
-
-.card-title{
-
-    -fx-font-size:15;
+    -fx-font-size:13px;
 
     -fx-text-fill:#6B7280;
 
 }
 
-.big-number{
+/* ===========================
+   Content
+=========================== */
 
-    -fx-font-size:26;
+.content{
+
+    -fx-background-color:#F4F7FB;
+
+}
+
+/* ===========================
+   Cards
+=========================== */
+
+.card{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:18;
+
+    -fx-border-radius:18;
+
+    -fx-border-color:#E5E7EB;
+
+    -fx-padding:25;
+
+}
+
+/* ===========================
+   Text
+=========================== */
+
+.card-title{
+
+    -fx-font-size:14px;
+
+    -fx-text-fill:#6B7280;
+
+}
+
+.section-title{
+
+    -fx-font-size:18px;
 
     -fx-font-weight:bold;
 
 }
 
+.big-number{
+
+    -fx-font-size:32px;
+
+    -fx-font-weight:bold;
+
+}
+
+.small-number{
+
+    -fx-font-size:14px;
+
+    -fx-text-fill:#6B7280;
+
+}
+
+.streak{
+
+    -fx-font-size:15px;
+
+    -fx-font-weight:bold;
+
+    -fx-text-fill:#F97316;
+
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
 .primary-button{
 
     -fx-background-color:#4F46E5;
+
     -fx-text-fill:white;
 
-    -fx-background-radius:10;
-
-    -fx-padding:10 20;
-
-    -fx-font-size:14;
+    -fx-font-size:14px;
 
     -fx-font-weight:bold;
+
+    -fx-background-radius:12;
+
+    -fx-padding:12 20;
 
     -fx-cursor:hand;
 
@@ -107,5 +161,151 @@
 .primary-button:hover{
 
     -fx-background-color:#4338CA;
+
+}
+
+.icon-button{
+
+    -fx-background-color:#EEF2FF;
+
+    -fx-background-radius:8;
+
+    -fx-cursor:hand;
+
+    -fx-font-size:14px;
+
+}
+
+.icon-button:hover{
+
+    -fx-background-color:#C7D2FE;
+
+}
+
+.delete-button{
+
+    -fx-background-color:#FEE2E2;
+
+    -fx-background-radius:8;
+
+    -fx-cursor:hand;
+
+    -fx-font-size:14px;
+
+}
+
+.delete-button:hover{
+
+    -fx-background-color:#FCA5A5;
+
+}
+
+/* ===========================
+   Habit Cards
+=========================== */
+
+.habit-card{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:15;
+
+    -fx-border-radius:15;
+
+    -fx-border-color:#E5E7EB;
+
+    -fx-padding:18;
+
+}
+
+.habit-card:hover{
+
+    -fx-background-color:#FAFAFA;
+
+}
+
+.habit-checkbox{
+
+    -fx-font-size:17px;
+
+    -fx-font-weight:bold;
+
+}
+
+.habit-subtitle{
+
+    -fx-font-size:13px;
+
+    -fx-text-fill:#6B7280;
+
+}
+
+/* ===========================
+   Progress Bar
+=========================== */
+
+.progress-bar{
+
+    -fx-pref-height:10;
+
+}
+
+.progress-bar .track{
+
+    -fx-background-color:#E5E7EB;
+
+    -fx-background-radius:10;
+
+}
+
+.progress-bar .bar{
+
+    -fx-background-color:#4F46E5;
+
+    -fx-background-radius:10;
+
+}
+
+/* ===========================
+   ScrollPane
+=========================== */
+
+.habit-scroll{
+
+    -fx-background-color:transparent;
+
+    -fx-border-color:transparent;
+
+}
+
+.habit-scroll .viewport{
+
+    -fx-background-color:transparent;
+
+}
+
+.scroll-bar:vertical{
+
+    -fx-background-color:transparent;
+
+}
+
+.scroll-bar .thumb{
+
+    -fx-background-color:#CBD5E1;
+
+    -fx-background-radius:10;
+
+}
+
+.button{
+
+    -fx-cursor:hand;
+
+}
+
+.button:hover{
+
+    -fx-background-color:#EEF2FF;
 
 }

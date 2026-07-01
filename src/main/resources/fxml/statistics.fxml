@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.habittrackerdesktop.controller.StatisticsController"
+      spacing="20"
+      styleClass="content">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <Label text="Statistics"
+           styleClass="title"/>
+
+    <HBox spacing="20">
+
+        <VBox styleClass="card" prefWidth="220">
+
+            <Label text="Completion Rate"
+                   styleClass="card-title"/>
+
+            <Label fx:id="completionLabel"
+                   text="0%"
+                   styleClass="big-number"/>
+
+        </VBox>
+
+        <VBox styleClass="card" prefWidth="220">
+
+            <Label text="Current Streak"
+                   styleClass="card-title"/>
+
+            <Label fx:id="currentStreakLabel"
+                   text="0"
+                   styleClass="big-number"/>
+
+        </VBox>
+
+        <VBox styleClass="card" prefWidth="220">
+
+            <Label text="Longest Streak"
+                   styleClass="card-title"/>
+
+            <Label fx:id="longestStreakLabel"
+                   text="0"
+                   styleClass="big-number"/>
+
+        </VBox>
+
+    </HBox>
+
+    <HBox spacing="20">
+
+        <VBox styleClass="card" prefWidth="220">
+
+            <Label text="Total Habits"
+                   styleClass="card-title"/>
+
+            <Label fx:id="totalHabitsLabel"
+                   text="0"
+                   styleClass="big-number"/>
+
+        </VBox>
+
+        <VBox styleClass="card" prefWidth="220">
+
+            <Label text="Completed Today"
+                   styleClass="card-title"/>
+
+            <Label fx:id="todayCompletedLabel"
+                   text="0"
+                   styleClass="big-number"/>
+
+        </VBox>
+
+    </HBox>
+
+    <VBox styleClass="card"
+          VBox.vgrow="ALWAYS">
+
+        <Label text="Weekly Activity"
+               styleClass="section-title"/>
+
+        <BarChart fx:id="weeklyChart"
+                  animated="false">
+
+            <xAxis>
+                <CategoryAxis/>
+            </xAxis>
+
+            <yAxis>
+                <NumberAxis/>
+            </yAxis>
+
+        </BarChart>
+
+    </VBox>
+
+</VBox>

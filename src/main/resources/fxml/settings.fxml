@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.habittrackerdesktop.controller.SettingsController"
+      spacing="20"
+      styleClass="content">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <Label text="Settings"
+           styleClass="title"/>
+
+    <VBox spacing="15"
+          styleClass="card">
+
+        <Label text="Goal Targets"
+               styleClass="section-title"/>
+
+        <GridPane hgap="15"
+                  vgap="15">
+
+            <Label text="Daily Goal"/>
+            <Spinner fx:id="dailySpinner"
+                     GridPane.columnIndex="1"/>
+
+            <Label text="Weekly Goal"
+                   GridPane.rowIndex="1"/>
+
+            <Spinner fx:id="weeklySpinner"
+                     GridPane.columnIndex="1"
+                     GridPane.rowIndex="1"/>
+
+            <Label text="Monthly Goal"
+                   GridPane.rowIndex="2"/>
+
+            <Spinner fx:id="monthlySpinner"
+                     GridPane.columnIndex="1"
+                     GridPane.rowIndex="2"/>
+
+        </GridPane>
+
+        <Button text="Save Goals"
+                fx:id="saveButton"
+                onAction="#saveGoals"
+                styleClass="primary-button"/>
+
+    </VBox>
+
+    <VBox spacing="15"
+          styleClass="card">
+
+        <Label text="Appearance"
+               styleClass="section-title"/>
+
+        <ComboBox fx:id="themeBox"/>
+
+    </VBox>
+
+    <VBox spacing="15"
+          styleClass="card">
+
+        <Label text="About"
+               styleClass="section-title"/>
+
+        <Label text="Habit Tracker v1.0"/>
+
+        <Label text="Developed by Sankalp"/>
+
+    </VBox>
+
+</VBox>

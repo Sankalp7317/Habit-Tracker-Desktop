@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.habittrackerdesktop.controller.CalendarController"
+      spacing="20"
+      styleClass="content">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <!-- Header -->
+
+    <HBox alignment="CENTER_LEFT">
+
+        <VBox spacing="3">
+
+            <Label text="Calendar"
+                   styleClass="title"/>
+
+            <Label text="Track your daily habit completion."
+                   styleClass="subtitle"/>
+
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="◀"
+                onAction="#previousMonth"
+                styleClass="icon-button"/>
+
+        <Label fx:id="monthLabel"
+               styleClass="section-title"/>
+
+        <Button text="▶"
+                onAction="#nextMonth"
+                styleClass="icon-button"/>
+
+        <Button text="Today"
+                onAction="#goToday"
+                styleClass="primary-button"/>
+
+    </HBox>
+
+    <!-- Calendar -->
+
+    <VBox VBox.vgrow="ALWAYS"
+          spacing="20"
+          styleClass="card">
+
+        <GridPane fx:id="calendarGrid"
+                  alignment="TOP_CENTER"
+                  hgap="12"
+                  vgap="12"/>
+
+    </VBox>
+
+</VBox>
