@@ -4,6 +4,7 @@ import com.example.habittrackerdesktop.service.SettingsService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.collections.FXCollections;
+import com.example.habittrackerdesktop.util.AlertUtil;
 
 public class SettingsController {
 
@@ -69,27 +70,11 @@ public class SettingsController {
                     monthlySpinner.getValue()
             );
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-
-            alert.setTitle("Settings");
-
-            alert.setHeaderText(null);
-
-            alert.setContentText("Goals saved successfully!");
-
-            alert.showAndWait();
+            AlertUtil.success("Goals saved successfully!");
 
         } catch (Exception e) {
 
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-
-            alert.setTitle("Error");
-
-            alert.setHeaderText(null);
-
-            alert.setContentText(e.getMessage());
-
-            alert.showAndWait();
+            AlertUtil.error(e.getMessage());
 
         }
 

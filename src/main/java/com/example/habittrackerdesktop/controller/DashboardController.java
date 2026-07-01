@@ -11,6 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
+import com.example.habittrackerdesktop.util.AlertUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -164,9 +165,20 @@ public class DashboardController {
 
             deleteButton.setOnAction(e -> {
 
-                habitService.deleteHabit(habit.getId());
+                boolean confirmed = AlertUtil.confirm(
+                        "Delete Habit",
+                        "Are you sure you want to delete \"" + habit.getName() + "\"?"
+                );
 
-                refreshHabits();
+                if (confirmed) {
+
+                    habitService.deleteHabit(habit.getId());
+
+                    refreshHabits();
+
+                    AlertUtil.success("Habit deleted successfully.");
+
+                }
 
             });
 
