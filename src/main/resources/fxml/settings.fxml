@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml"
+      xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.habittrackerdesktop.controller.SettingsController"
       spacing="20"
       styleClass="content">
@@ -17,6 +17,8 @@
     <Label text="Settings"
            styleClass="title"/>
 
+    <!-- Goals -->
+
     <VBox spacing="15"
           styleClass="card">
 
@@ -27,6 +29,7 @@
                   vgap="15">
 
             <Label text="Daily Goal"/>
+
             <Spinner fx:id="dailySpinner"
                      GridPane.columnIndex="1"/>
 
@@ -47,11 +50,12 @@
         </GridPane>
 
         <Button text="Save Goals"
-                fx:id="saveButton"
-                onAction="#saveGoals"
-                styleClass="primary-button"/>
+                styleClass="primary-button"
+                onAction="#saveGoals"/>
 
     </VBox>
+
+    <!-- Theme -->
 
     <VBox spacing="15"
           styleClass="card">
@@ -59,9 +63,12 @@
         <Label text="Appearance"
                styleClass="section-title"/>
 
-        <ComboBox fx:id="themeBox"/>
+        <ComboBox fx:id="themeBox"
+                  prefWidth="180"/>
 
     </VBox>
+
+    <!-- About -->
 
     <VBox spacing="15"
           styleClass="card">

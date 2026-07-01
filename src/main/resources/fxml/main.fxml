@@ -41,7 +41,7 @@
 
             <Button text="🎯 Goals"
                     styleClass="menu-button"
-                    disable="true"/>
+                    onAction="#showGoals"/>
 
             <VBox VBox.vgrow="ALWAYS"/>
 
@@ -49,7 +49,7 @@
 
             <Button text="⚙ Settings"
                     styleClass="menu-button"
-                    disable="true"/>
+                    onAction="#showSettings"/>
 
         </VBox>
 

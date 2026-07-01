@@ -1,0 +1,52 @@
+.root{
+    -fx-background-color:#181818;
+}
+
+.content{
+    -fx-background-color:#181818;
+}
+
+.sidebar{
+    -fx-background-color:#202020;
+    -fx-border-color:#303030;
+}
+
+.topbar{
+    -fx-background-color:#202020;
+}
+
+.card{
+    -fx-background-color:#2B2B2B;
+    -fx-border-color:#404040;
+}
+
+.label{
+    -fx-text-fill:white;
+}
+
+.button{
+    -fx-background-color:#333333;
+    -fx-border-color:#555555;
+    -fx-text-fill:white;
+}
+
+.primary-button{
+    -fx-background-color:#3B82F6;
+    -fx-text-fill:white;
+}
+
+.progress-bar .bar{
+    -fx-background-color:#3B82F6;
+}
+
+.progress-bar .track{
+    -fx-background-color:#444444;
+}
+
+.calendar-day {
+    -fx-text-fill: white;
+}
+
+.calendar-date {
+    -fx-text-fill: white;
+}

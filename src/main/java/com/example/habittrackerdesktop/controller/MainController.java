@@ -34,12 +34,16 @@ public class MainController {
 
     @FXML
     private void showGoals() {
-        // Coming soon
+
+        loadPage("/fxml/goals.fxml");
+
     }
 
     @FXML
     private void showSettings() {
-        // Coming soon
+
+        loadPage("/fxml/settings.fxml");
+
     }
 
     private void loadPage(String fxmlFile) {

@@ -1,10 +1,15 @@
 package com.example.habittrackerdesktop.controller;
 
 import com.example.habittrackerdesktop.service.SettingsService;
-import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import javafx.collections.FXCollections;
 import com.example.habittrackerdesktop.util.AlertUtil;
+import com.example.habittrackerdesktop.util.ThemeManager;
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.scene.Scene;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Spinner;
+import javafx.scene.control.SpinnerValueFactory;
+import javafx.application.Platform;
 
 public class SettingsController {
 
@@ -20,33 +25,59 @@ public class SettingsController {
     @FXML
     private ComboBox<String> themeBox;
 
-    private final SettingsService settingsService = new SettingsService();
+    private final SettingsService settingsService =
+            new SettingsService();
 
     @FXML
     public void initialize() {
 
-        // Spinner ranges
         dailySpinner.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100, 5));
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                        1,100,5));
 
         weeklySpinner.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 30));
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                        1,500,30));
 
         monthlySpinner.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 2000, 120));
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                        1,2000,120));
 
-        // Theme options
-        themeBox.setItems(FXCollections.observableArrayList(
-                "Light",
-                "Dark"
-        ));
+        themeBox.setItems(
+                FXCollections.observableArrayList(
+                        "Light",
+                        "Dark"
+                )
+        );
 
-        themeBox.setValue("Light");
+        String currentTheme =
+                ThemeManager.getTheme();
+
+        themeBox.setValue(
+                currentTheme.substring(0,1).toUpperCase()
+                        + currentTheme.substring(1)
+        );
+
+        themeBox.setOnAction(e -> {
+
+            javafx.application.Platform.runLater(() -> {
+
+                Scene scene = themeBox.getScene();
+
+                ThemeManager.setTheme(
+                        scene,
+                        themeBox.getValue().toLowerCase()
+                );
+
+            });
+
+        });
 
         loadSettings();
+
     }
 
-    private void loadSettings() {
+    private void loadSettings(){
 
         dailySpinner.getValueFactory().setValue(
                 settingsService.getDailyGoal());
@@ -60,21 +91,29 @@ public class SettingsController {
     }
 
     @FXML
-    private void saveGoals() {
+    private void saveGoals(){
 
-        try {
+        try{
 
             settingsService.saveGoals(
+
                     dailySpinner.getValue(),
+
                     weeklySpinner.getValue(),
+
                     monthlySpinner.getValue()
+
             );
 
-            AlertUtil.success("Goals saved successfully!");
+            AlertUtil.success(
+                    "Goals saved successfully!");
 
-        } catch (Exception e) {
+        }
 
-            AlertUtil.error(e.getMessage());
+        catch(Exception e){
+
+            AlertUtil.error(
+                    e.getMessage());
 
         }
 

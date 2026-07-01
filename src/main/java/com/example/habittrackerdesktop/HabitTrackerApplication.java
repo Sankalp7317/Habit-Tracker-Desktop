@@ -1,6 +1,7 @@
 package com.example.habittrackerdesktop;
 
 import com.example.habittrackerdesktop.database.Database;
+import com.example.habittrackerdesktop.util.ThemeManager;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -16,7 +17,9 @@ public class HabitTrackerApplication extends Application {
         FXMLLoader loader =
                 new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
 
-        Scene scene = new Scene(loader.load(), 1400, 850);
+        Scene scene = new Scene(loader.load(),1400,850);
+
+        ThemeManager.applyTheme(scene);
 
         stage.setTitle("Habit Tracker");
 
@@ -24,10 +27,15 @@ public class HabitTrackerApplication extends Application {
         stage.setMinHeight(800);
 
         stage.setScene(scene);
+
         stage.show();
+
     }
 
     public static void main(String[] args) {
+
         launch();
+
     }
+
 }

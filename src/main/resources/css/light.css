@@ -1,0 +1,43 @@
+.root{
+    -fx-background-color:#F5F7FA;
+}
+
+.content{
+    -fx-background-color:#F5F7FA;
+}
+
+.sidebar{
+    -fx-background-color:#FFFFFF;
+    -fx-border-color:#E5E7EB;
+}
+
+.topbar{
+    -fx-background-color:#FFFFFF;
+}
+
+.card{
+    -fx-background-color:#FFFFFF;
+    -fx-border-color:#E5E7EB;
+}
+
+.label{
+    -fx-text-fill:#1F2937;
+}
+
+.button{
+    -fx-background-color:#FFFFFF;
+    -fx-border-color:#D1D5DB;
+}
+
+.primary-button{
+    -fx-background-color:#2563EB;
+    -fx-text-fill:white;
+}
+
+.progress-bar .bar{
+    -fx-background-color:#2563EB;
+}
+
+.progress-bar .track{
+    -fx-background-color:#E5E7EB;
+}
