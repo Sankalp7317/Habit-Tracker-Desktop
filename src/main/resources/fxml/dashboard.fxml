@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.habittrackerdesktop.controller.DashboardController">
+
+    <!-- Sidebar -->
+    <left>
+
+        <VBox spacing="15"
+              prefWidth="230"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="25" left="20"/>
+            </padding>
+
+            <Label text="Habit Tracker"
+                   styleClass="logo"/>
+
+            <Separator/>
+
+            <Button text="🏠 Dashboard" styleClass="menu-button"/>
+            <Button text="✅ Habits" styleClass="menu-button"/>
+            <Button text="📅 Calendar" styleClass="menu-button"/>
+            <Button text="📊 Statistics" styleClass="menu-button"/>
+            <Button text="🎯 Goals" styleClass="menu-button"/>
+
+            <VBox VBox.vgrow="ALWAYS"/>
+
+            <Button text="⚙ Settings"
+                    styleClass="menu-button"/>
+
+        </VBox>
+
+    </left>
+
+    <!-- Top Bar -->
+
+    <top>
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="20"
+              styleClass="topbar">
+
+            <padding>
+                <Insets left="30"/>
+            </padding>
+
+            <Label text="Good Morning 👋"
+                   styleClass="title"/>
+
+        </HBox>
+
+    </top>
+
+    <!-- Content -->
+
+    <center>
+
+        <VBox spacing="20"
+              styleClass="content">
+
+            <padding>
+                <Insets top="30"
+                        left="30"
+                        right="30"
+                        bottom="30"/>
+            </padding>
+
+            <HBox alignment="CENTER_RIGHT">
+
+                <Button fx:id="addHabitButton"
+                        text="+ Add Habit"
+                        onAction="#onAddHabit"
+                        styleClass="primary-button"/>
+
+            </HBox>
+
+            <HBox spacing="20">
+
+                <VBox prefHeight="130"
+                      prefWidth="220"
+                      styleClass="card">
+
+                    <Label text="Today's Progress"
+                           styleClass="card-title"/>
+
+                    <ProgressBar progress="0.72"
+                                 prefWidth="180"/>
+
+                    <Label text="72%"
+                           styleClass="big-number"/>
+
+                </VBox>
+
+                <VBox prefHeight="130"
+                      prefWidth="220"
+                      styleClass="card">
+
+                    <Label text="Current Streak"
+                           styleClass="card-title"/>
+
+                    <Label text="🔥 18 Days"
+                           styleClass="big-number"/>
+
+                </VBox>
+
+                <VBox prefHeight="130"
+                      prefWidth="220"
+                      styleClass="card">
+
+                    <Label text="Completed"
+
+                           styleClass="card-title"/>
+
+                    <Label text="21 / 30"
+
+                           styleClass="big-number"/>
+
+                </VBox>
+
+            </HBox>
+
+            <VBox spacing="15"
+                  styleClass="card">
+
+                <Label text="Today's Habits"
+                       styleClass="card-title"/>
+
+                <VBox fx:id="habitsContainer"
+                      spacing="12"/>
+
+            </VBox>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>

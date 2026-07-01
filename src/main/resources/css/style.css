@@ -1,0 +1,111 @@
+.root{
+    -fx-background-color:#F6F8FB;
+    -fx-font-family:"Segoe UI";
+}
+
+.sidebar{
+
+    -fx-background-color:#1E293B;
+
+}
+
+.logo{
+
+    -fx-text-fill:white;
+    -fx-font-size:24;
+    -fx-font-weight:bold;
+
+}
+
+.menu-button{
+
+    -fx-background-color:transparent;
+    -fx-text-fill:white;
+    -fx-font-size:15;
+    -fx-alignment:CENTER_LEFT;
+    -fx-pref-width:180;
+    -fx-cursor:hand;
+
+}
+
+.menu-button:hover{
+
+    -fx-background-color:#334155;
+
+}
+
+.topbar{
+
+    -fx-background-color:white;
+    -fx-pref-height:70;
+
+    -fx-border-color:#E5E7EB;
+    -fx-border-width:0 0 1 0;
+
+}
+
+.title{
+
+    -fx-font-size:24;
+    -fx-font-weight:bold;
+
+}
+
+.content{
+
+    -fx-background-color:#F6F8FB;
+
+}
+
+.card{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:12;
+
+    -fx-padding:20;
+
+    -fx-border-color:#E5E7EB;
+
+    -fx-border-radius:12;
+
+}
+
+.card-title{
+
+    -fx-font-size:15;
+
+    -fx-text-fill:#6B7280;
+
+}
+
+.big-number{
+
+    -fx-font-size:26;
+
+    -fx-font-weight:bold;
+
+}
+
+.primary-button{
+
+    -fx-background-color:#4F46E5;
+    -fx-text-fill:white;
+
+    -fx-background-radius:10;
+
+    -fx-padding:10 20;
+
+    -fx-font-size:14;
+
+    -fx-font-weight:bold;
+
+    -fx-cursor:hand;
+
+}
+
+.primary-button:hover{
+
+    -fx-background-color:#4338CA;
+
+}

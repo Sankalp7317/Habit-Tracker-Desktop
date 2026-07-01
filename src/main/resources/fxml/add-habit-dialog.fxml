@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.habittrackerdesktop.controller.AddHabitController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Add New Habit"
+           style="-fx-font-size:20; -fx-font-weight:bold;"/>
+
+    <TextField fx:id="habitNameField"
+               promptText="Habit Name"/>
+
+    <HBox spacing="10">
+
+        <Button text="Cancel"
+                onAction="#onCancel"/>
+
+        <Button text="Save"
+                onAction="#onSave"/>
+
+    </HBox>
+
+</VBox>
