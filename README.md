@@ -248,9 +248,9 @@ This project helped strengthen my understanding of:
 
 Aspiring Java Developer passionate about building modern desktop and full-stack applications.
 
-GitHub: https://github.com/yourusername
+GitHub: [https://github.com/sankalp7317](https://github.com/Sankalp7317)
 
-LinkedIn: https://linkedin.com/in/yourprofile
+LinkedIn: [https://linkedin.com/in/SankalpSachan](https://www.linkedin.com/in/sankalp-sachan-05a5b2397/)
 
 ---
 
